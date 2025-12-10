@@ -1,0 +1,19 @@
+@layer theme, base, antd, components, utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+@import "tailwindcss";
+@import "antd/dist/antd.css" layer(antd);
+
+@plugin '../lib/plugins/antdTailwind.ts';
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@layer base {
+  [data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply antialiased min-h-dvh;
+  }
+}
